@@ -3,6 +3,7 @@ import os.path
 import PyQt6.QtWidgets
 from PyQt6.QtWidgets import *
 
+import Shortcut
 from TextGen import TextGen
 from windows import Ui_queryWindow
 from mainWindow import Ui_StudentGPT
@@ -42,6 +43,7 @@ class Frame(QMainWindow, Ui_StudentGPT): # {
 			f = open("saved" + os.sep + "generated.txt", "w", encoding="utf-8")
 			f.write(self.ai.lastGenned)
 			f.close()
+
 
 class QueryFrame(QDialog, Ui_queryWindow): # {
 	def __init__(self):
