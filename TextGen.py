@@ -1,15 +1,20 @@
 import os
 from random import *
 import re
+from path import Path
 
 class TextGen(): # {
 	def __init__(self):
 		self.merged: dict[str,list[str]] = {}
+		self.lastGenned = ""
 
 
 	def genText(self, numWords) -> str:
 		if (self.merged == {}): # {
 			return "[Error: No data loaded]";
+		# }
+		if (numWords <= 1): # {
+			return "Too few words to generate."
 		# }
 		keys = list(self.merged.keys())
 		curr = keys[randint(0, len(keys)-1)]
@@ -32,26 +37,22 @@ class TextGen(): # {
 				output += "\n"
 			# }
 		# }
+		self.lastGenned = output
 		return output
 	# }
 
 	def loadFiles(self) -> None:
-		filenames = {
-			"asv", "bishops", "coverdale", "geneva",
-			"kjv", "net", "niv", "tyndale", "web",
-			"bmb", "lotf", "lotrtfotr", "macbeth",
-			"swtpm", "hpss", "hpcos", "hppoa",
-			"hpgof", "hplc", "md", "wap",
-			"ut", "dc"
-		};
+		folder = Path.cwd() + os.sep + "textFiles" + os.sep
+		filenames = [f.name for f in folder.glob("*.txt") if f.is_file()]
 		for name in filenames: # {
-			print(f"Loading {name}")
 			partial = self.__readFile(name)
 			self.__mergeMaps(partial)
 		print("\nAll files loaded.\n\n---------------------------------------------------------------------\n")
 
 	def __readFile(self, name) -> dict[str, list[str]]:
-		with open("textFiles" + os.sep + name + ".txt", "r", encoding="utf-8") as f: # {
+		path = "textFiles" + os.sep + name
+		with open(path, "r", encoding="utf-8") as f: # {
+			print(f"Loading {name} ({os.path.getsize(path)} bytes)")
 			data: dict[str,list[str]] = {}
 			wordList = f.read().split()
 			if (len(wordList) == 0): # {

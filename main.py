@@ -1,11 +1,10 @@
 from Frame import *
-from TextGen import *
 
 def main() -> None: # {
-	frame = Frame()
-	ai = TextGen()
-	ai.loadFiles()
-	print(ai.genText(300))
+	app = QApplication([])
+	window = Frame()
+	window.show()
+	app.exec()
 # }
 
 if (__name__ == "__main__"): # {

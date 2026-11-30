@@ -9,11 +9,11 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 
-class Ui_MainWindow(object):
-    def setupUi(self, MainWindow):
-        MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(800, 600)
-        self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
+class Ui_StudentGPT(object):
+    def setupUi(self, StudentGPT):
+        StudentGPT.setObjectName("StudentGPT")
+        StudentGPT.resize(800, 600)
+        self.centralwidget = QtWidgets.QWidget(parent=StudentGPT)
         self.centralwidget.setObjectName("centralwidget")
         self.gridLayoutWidget = QtWidgets.QWidget(parent=self.centralwidget)
         self.gridLayoutWidget.setGeometry(QtCore.QRect(0, 0, 801, 561))
@@ -23,32 +23,33 @@ class Ui_MainWindow(object):
         self.gridLayout.setObjectName("gridLayout")
         self.textLabel = QtWidgets.QLabel(parent=self.gridLayoutWidget)
         self.textLabel.setText("")
+        self.textLabel.setAlignment(QtCore.Qt.AlignmentFlag.AlignHCenter|QtCore.Qt.AlignmentFlag.AlignTop)
         self.textLabel.setObjectName("textLabel")
         self.gridLayout.addWidget(self.textLabel, 0, 0, 1, 1)
-        MainWindow.setCentralWidget(self.centralwidget)
-        self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
+        StudentGPT.setCentralWidget(self.centralwidget)
+        self.menubar = QtWidgets.QMenuBar(parent=StudentGPT)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 21))
         self.menubar.setObjectName("menubar")
         self.menuCreate = QtWidgets.QMenu(parent=self.menubar)
         self.menuCreate.setObjectName("menuCreate")
-        MainWindow.setMenuBar(self.menubar)
-        self.statusbar = QtWidgets.QStatusBar(parent=MainWindow)
+        StudentGPT.setMenuBar(self.menubar)
+        self.statusbar = QtWidgets.QStatusBar(parent=StudentGPT)
         self.statusbar.setObjectName("statusbar")
-        MainWindow.setStatusBar(self.statusbar)
-        self.generateMenuButton = QtGui.QAction(parent=MainWindow)
+        StudentGPT.setStatusBar(self.statusbar)
+        self.generateMenuButton = QtGui.QAction(parent=StudentGPT)
         self.generateMenuButton.setObjectName("generateMenuButton")
-        self.saveMenuButton = QtGui.QAction(parent=MainWindow)
+        self.saveMenuButton = QtGui.QAction(parent=StudentGPT)
         self.saveMenuButton.setObjectName("saveMenuButton")
         self.menuCreate.addAction(self.generateMenuButton)
         self.menuCreate.addAction(self.saveMenuButton)
         self.menubar.addAction(self.menuCreate.menuAction())
 
-        self.retranslateUi(MainWindow)
-        QtCore.QMetaObject.connectSlotsByName(MainWindow)
+        self.retranslateUi(StudentGPT)
+        QtCore.QMetaObject.connectSlotsByName(StudentGPT)
 
-    def retranslateUi(self, MainWindow):
+    def retranslateUi(self, StudentGPT):
         _translate = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.menuCreate.setTitle(_translate("MainWindow", "Create"))
-        self.generateMenuButton.setText(_translate("MainWindow", "Generate words"))
-        self.saveMenuButton.setText(_translate("MainWindow", "Save output"))
+        StudentGPT.setWindowTitle(_translate("StudentGPT", "StudentGPT"))
+        self.menuCreate.setTitle(_translate("StudentGPT", "Create"))
+        self.generateMenuButton.setText(_translate("StudentGPT", "Generate words"))
+        self.saveMenuButton.setText(_translate("StudentGPT", "Save output"))
