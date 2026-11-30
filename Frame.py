@@ -1,11 +1,10 @@
 import os.path
 
-import PyQt6.QtWidgets
+import path
 from PyQt6.QtWidgets import *
 
-import Shortcut
+from QueryFrame import QueryFrame
 from TextGen import TextGen
-from windows import Ui_queryWindow
 from mainWindow import Ui_StudentGPT
 
 class Frame(QMainWindow, Ui_StudentGPT): # {
@@ -39,27 +38,14 @@ class Frame(QMainWindow, Ui_StudentGPT): # {
 			QMessageBox.warning(self, "Whoopsies", "Generate text to save.")
 		else:
 			os.makedirs("saved", exist_ok=True)
+			fName = "generated.txt"
+			fPath = path.Path("saved" + os.sep + fName)
+			i=0
+			while (fPath.is_file()): # {
+				i += 1
+				fName = f"generated({i}).txt"
+				fPath = path.Path("saved"+os.sep+fName)
 
-			f = open("saved" + os.sep + "generated.txt", "w", encoding="utf-8")
+			f = open("saved" + os.sep + fName, "w", encoding="utf-8")
 			f.write(self.ai.lastGenned)
 			f.close()
-
-
-class QueryFrame(QDialog, Ui_queryWindow): # {
-	def __init__(self):
-		super().__init__()
-		self.setupUi(self)
-		self.num = 0
-
-		self.buttonCancel.clicked.connect(self.cancel)
-		self.buttonSubmit.clicked.connect(self.submit)
-
-	def cancel(self):
-		self.reject()
-
-	def submit(self):
-		if (not self.wordCountInput.text().isnumeric()): # {
-			print("Bruh")
-		else:
-			self.num = int(self.wordCountInput.text())-1
-			self.accept()

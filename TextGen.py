@@ -8,7 +8,6 @@ class TextGen(): # {
 		self.merged: dict[str,list[str]] = {}
 		self.lastGenned = ""
 
-
 	def genText(self, numWords) -> str:
 		if (self.merged == {}): # {
 			return "[Error: No data loaded]";
@@ -26,10 +25,13 @@ class TextGen(): # {
 				result = self.merged[curr]
 			# }
 			except KeyError: # {
-				break;
+				curr = keys[randint(0, len(keys)-1)];
+				result = self.merged[curr]
 			# }
-			if (result is None or len(result) == 0): # {
-				break;
+			while (result is None or len(result) == 0): # {
+				curr = keys[randint(0, len(keys) - 1)];
+				result = self.merged[curr];
+			# }
 			wordIndex = randint(0, len(result)-1)
 			curr = result[wordIndex];
 			output += curr + " "

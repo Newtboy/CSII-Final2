@@ -10,32 +10,31 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 
 class Ui_queryWindow(object):
-    def setupUi(self, queryWindow):
-        queryWindow.setObjectName("queryWindow")
-        queryWindow.resize(249, 159)
-        self.label = QtWidgets.QLabel(parent=queryWindow)
-        self.label.setGeometry(QtCore.QRect(10, 10, 221, 41))
-        font = QtGui.QFont()
-        font.setPointSize(10)
-        self.label.setFont(font)
-        self.label.setObjectName("label")
-        self.wordCountInput = QtWidgets.QLineEdit(parent=queryWindow)
-        self.wordCountInput.setGeometry(QtCore.QRect(10, 70, 121, 20))
-        self.wordCountInput.setObjectName("wordCountInput")
-        self.buttonSubmit = QtWidgets.QPushButton(parent=queryWindow)
-        self.buttonSubmit.setGeometry(QtCore.QRect(160, 50, 75, 23))
-        self.buttonSubmit.setObjectName("buttonSubmit")
-        self.buttonCancel = QtWidgets.QPushButton(parent=queryWindow)
-        self.buttonCancel.setGeometry(QtCore.QRect(160, 80, 75, 23))
-        self.buttonCancel.setObjectName("buttonCancel")
+	def setupUi(self, queryWindow):
+		queryWindow.setObjectName("queryWindow")
+		queryWindow.resize(249, 159)
+		self.label = QtWidgets.QLabel(parent=queryWindow)
+		self.label.setGeometry(QtCore.QRect(10, 10, 221, 41))
+		font = QtGui.QFont()
+		font.setPointSize(10)
+		self.label.setFont(font)
+		self.label.setObjectName("label")
+		self.wordCountInput = QtWidgets.QLineEdit(parent=queryWindow)
+		self.wordCountInput.setGeometry(QtCore.QRect(10, 70, 121, 20))
+		self.wordCountInput.setObjectName("wordCountInput")
+		self.buttonSubmit = QtWidgets.QPushButton(parent=queryWindow)
+		self.buttonSubmit.setGeometry(QtCore.QRect(160, 50, 75, 23))
+		self.buttonSubmit.setObjectName("buttonSubmit")
+		self.buttonCancel = QtWidgets.QPushButton(parent=queryWindow)
+		self.buttonCancel.setGeometry(QtCore.QRect(160, 80, 75, 23))
+		self.buttonCancel.setObjectName("buttonCancel")
 
-        self.retranslateUi(queryWindow)
-        QtCore.QMetaObject.connectSlotsByName(queryWindow)
+		self.retranslateUi(queryWindow)
+		QtCore.QMetaObject.connectSlotsByName(queryWindow)
 
-    def retranslateUi(self, queryWindow):
-        _translate = QtCore.QCoreApplication.translate
-        queryWindow.setWindowTitle(_translate("queryWindow", "Query!"))
-        self.label.setText(_translate("queryWindow", "How many words do you\n"
-" want to generate?"))
-        self.buttonSubmit.setText(_translate("queryWindow", "Submit"))
-        self.buttonCancel.setText(_translate("queryWindow", "Cancel"))
+	def retranslateUi(self, queryWindow):
+		_translate = QtCore.QCoreApplication.translate
+		queryWindow.setWindowTitle(_translate("queryWindow", "Query!"))
+		self.label.setText(_translate("queryWindow", "How many words do you\nwant to generate?"))
+		self.buttonSubmit.setText(_translate("queryWindow", "Submit"))
+		self.buttonCancel.setText(_translate("queryWindow", "Cancel"))
